@@ -38,6 +38,10 @@ public sealed partial class TootControl : UserControl
     {
         this.InitializeComponent();
         ViewModel = viewModel;
+
+        Loaded += TootControl_Loaded;
+        Unloaded += TootControl_Unloaded;
+
         _interop = new RichTextInterop(ContentBlock, viewModel, shortenHyperlinks);
         AttachmentBlock.Items.Clear();
         foreach (var ctrl in ViewModel.AttachmentControls)
@@ -52,6 +56,15 @@ public sealed partial class TootControl : UserControl
             }
             AttachmentBlock.Items.Add(ctrl);
         }
+    }
+
+    private void TootControl_Loaded(object sender, RoutedEventArgs e)
+    {
+        ViewModel.ProfileEventHandler += ViewModel_ProfileRequested;
+    }
+    private void TootControl_Unloaded(object sender, RoutedEventArgs e)
+    {
+        ViewModel.ProfileEventHandler -= ViewModel_ProfileRequested;
     }
 
     private async void Img_Tapped(object sender, TappedRoutedEventArgs e)
@@ -139,5 +152,16 @@ public sealed partial class TootControl : UserControl
     {
         BoostScaleAnimation.StartAsync();
         ViewModel.ToggleBoost();
+    }
+
+    private void AccountPicture_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        ViewModel.GoToProfile();
+    }
+
+    private void ViewModel_ProfileRequested(object sender, EventArgs e)
+    {
+        var account = ViewModel.Status.Reblog?.Account ?? ViewModel.Status.Account;
+        App.Current.MainWindow.NavigateToProfile(account.Id);
     }
 }

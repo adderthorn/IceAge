@@ -39,7 +39,8 @@ public partial class App : Application
             .AddSingleton<LocalViewModel>()
             .AddSingleton<FederatedViewModel>()
             .AddSingleton<ExploreViewModel>()
-            .AddSingleton<NotificationPageViewModel>();
+            .AddSingleton<NotificationPageViewModel>()
+            .AddSingleton<ExternalProfileViewModel>();
 
         return services.BuildServiceProvider();
     }

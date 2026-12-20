@@ -85,6 +85,11 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    public void NavigateToProfile(string accountId)
+    {
+        ContentFrame.Navigate(typeof(ExternalProfilePage), accountId);
+    }
+
     public bool TryGoBack()
     {
         if (!ContentFrame.CanGoBack)
