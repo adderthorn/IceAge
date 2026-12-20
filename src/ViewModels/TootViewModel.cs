@@ -22,6 +22,8 @@ public partial class TootViewModel : ObservableObject
     private readonly MastodonClient _client;
     private readonly DispatcherTimer _timer;
 
+    public event EventHandler ProfileEventHandler;
+
     [ObservableProperty]
     public partial Status Status { get; set; }
 
@@ -71,7 +73,7 @@ public partial class TootViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string OriginalDisplayName { get; set; }
-
+    
     [ObservableProperty]
     public partial DateTime Created { get; set; }
 
@@ -252,5 +254,10 @@ public partial class TootViewModel : ObservableObject
             BoostedCount--;
             _client.Unreblog(Status.Id);
         }
+    }
+
+    public void GoToProfile()
+    {
+        ProfileEventHandler?.Invoke(this, EventArgs.Empty);
     }
 }

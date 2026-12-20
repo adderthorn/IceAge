@@ -28,6 +28,7 @@
     <None Remove="LoginPage.xaml" />
     <None Remove="NewTootWindow.xaml" />
     <None Remove="Pages\ExplorePage.xaml" />
+    <None Remove="Pages\ExternalProfilePage.xaml" />
     <None Remove="Pages\FederatedPage.xaml" />
     <None Remove="Pages\LocalPage.xaml" />
     <None Remove="Pages\NotificationsPage.xaml" />
@@ -157,6 +158,9 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Controls\NotificationControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Pages\ExternalProfilePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <None Update="Themes\Generic.xaml">

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="IceAge.Pages.ExternalProfilePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IceAge.Pages"
+    xmlns:converters="using:IceAge.Converters"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <converters:InitialsDisplayValueConverter x:Key="InitialsDisplayValueConverter"/>
+        <converters:StringToImageSourceConverter x:Key="StringToImageSourceConverter"/>
+    </Page.Resources>
+    <StackPanel Orientation="Vertical">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <controls:ConstrainedBox Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Top" AspectRatio="16:4">
+                <Image x:Name="ProfileBanner" Stretch="UniformToFill" VerticalAlignment="Center"
+                       Source="{x:Bind ViewModel.BannerUrl, Converter={StaticResource StringToImageSourceConverter}, Mode=OneWay}"/>
+            </controls:ConstrainedBox>
+            <PersonPicture x:Name="ProfilePicture" Grid.Row="1" Width="100" Height="100" Margin="10" HorizontalAlignment="Left"
+                           ProfilePicture="{x:Bind ViewModel.ProfileImageUrl, Converter={StaticResource StringToImageSourceConverter}, Mode=OneWay}" DisplayName="{x:Bind ViewModel.DisplayName, Mode=OneWay}"
+                           Initials="{x:Bind ViewModel.ProfileImageUrl, Converter={StaticResource InitialsDisplayValueConverter}, Mode=OneWay}"/>
+        </Grid>
+    </StackPanel>
+</Page>
