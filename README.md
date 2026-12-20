@@ -47,3 +47,4 @@ IceAge relies on the following FOSS libaries that have made the project much eas
 - [Blurhash.Core](https://github.com/MarkusPalcer/blurhash.net) - For creating palceholder while images load and bluring and content-warning images.
 - [HtmlAgilityPack](https://html-agility-pack.net/) - To parse HTML toots as presented by the Mastodon API and render as native rich text.
 - [Newtonsoft.Json](https://www.newtonsoft.com/json) - For creating and parsing JSON files used by IceAge.
+- [Windows Community Toolkit](https://github.com/CommunityToolkit/Windows) - For additional UI and helper elements.
