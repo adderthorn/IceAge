@@ -27,5 +27,26 @@
                            ProfilePicture="{x:Bind ViewModel.ProfileImageUrl, Converter={StaticResource StringToImageSourceConverter}, Mode=OneWay}" DisplayName="{x:Bind ViewModel.DisplayName, Mode=OneWay}"
                            Initials="{x:Bind ViewModel.ProfileImageUrl, Converter={StaticResource InitialsDisplayValueConverter}, Mode=OneWay}"/>
         </Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Followers"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Following"/>
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Posts"/>
+            <TextBlock Grid.Row="0" Grid.Column="3" Text="Joined"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="{x:Bind ViewModel.FollowersCount, Mode=OneWay}"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.FollowingCount, Mode=OneWay}"/>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="{x:Bind ViewModel.StatusesCount, Mode=OneWay}"/>
+            <TextBlock Grid.Row="1" Grid.Column="3" Text="{x:Bind ViewModel.JoinedDate, Mode=OneWay}"/>
+        </Grid>
+        <RichTextBlock x:Name="ContentBlock" Margin="5" CanDrag="False" TextWrapping="WrapWholeWords"/>
     </StackPanel>
 </Page>

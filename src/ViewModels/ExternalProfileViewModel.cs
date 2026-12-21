@@ -7,7 +7,7 @@ using System.Text;
 
 namespace IceAge.ViewModels;
 
-public partial class ExternalProfileViewModel : ObservableObject
+public partial class ExternalProfileViewModel : ObservableObject, IContentViewModel
 {
     private readonly MastodonInterop _mastodonInterop;
 
@@ -21,6 +21,18 @@ public partial class ExternalProfileViewModel : ObservableObject
     public partial string? BannerUrl { get; set; }
     [ObservableProperty]
     public partial string DisplayName { get; set; }
+    [ObservableProperty]
+    public partial string Username { get; set; }
+    [ObservableProperty]
+    public partial string FollowersCount { get; set; }
+    [ObservableProperty]
+    public partial string FollowingCount { get; set; }
+    [ObservableProperty]
+    public partial string StatusesCount { get; set; }
+    [ObservableProperty]
+    public partial string JoinedDate { get; set; }
+    [ObservableProperty]
+    public partial string Content { get; set; }
 
     public ExternalProfileViewModel(MastodonInterop mastodonInterop)
     {
@@ -39,5 +51,11 @@ public partial class ExternalProfileViewModel : ObservableObject
         BannerUrl = value.HeaderUrl;
         DisplayName = value.DisplayName;
         ProfileImageUrl = value.AvatarUrl;
+        Username = $"@{value.AccountName}";
+        FollowersCount = value.FollowersCount.ToCompactString();
+        FollowingCount = value.FollowingCount.ToCompactString();
+        StatusesCount = value.StatusesCount.ToCompactString();
+        JoinedDate = value.CreatedAt.ToShortDateString();
+        Content = value.Note;
     }
 }

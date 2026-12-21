@@ -1,4 +1,5 @@
 using Blurhash;
+using IceAge.Interop;
 using IceAge.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
@@ -25,6 +26,7 @@ namespace IceAge.Pages;
 /// </summary>
 public sealed partial class ExternalProfilePage : Page
 {
+    private readonly RichTextInterop _interop;
     public string AccountId { get; private set; }
     public ExternalProfileViewModel ViewModel { get; }
 
@@ -32,6 +34,7 @@ public sealed partial class ExternalProfilePage : Page
     {
         InitializeComponent();
         ViewModel = App.Current.Services.GetService<ExternalProfileViewModel>();
+        _interop = new RichTextInterop(ContentBlock, ViewModel, shortenHyperlinks: true);
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
