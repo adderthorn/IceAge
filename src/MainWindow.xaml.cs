@@ -15,6 +15,7 @@ using Windows.UI.Popups;
 using System.Diagnostics;
 using IceAge.ViewModels;
 using Microsoft.Windows.ApplicationModel.Resources;
+using System.Collections.ObjectModel;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -179,6 +180,7 @@ public sealed partial class MainWindow : Window
                 App.Settings.AppRegistration.Instance,
                 App.Settings.Auth.AccessToken,
                 MastodonInterop.HttpClient);
+            MastodonInterop.RefreshCurrentFollowers();
             Navigate(typeof(TimelinePage), new EntranceNavigationTransitionInfo());
         }
         else

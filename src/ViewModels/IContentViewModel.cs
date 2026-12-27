@@ -7,6 +7,6 @@ namespace IceAge.ViewModels;
 
 interface IContentViewModel
 {
-    public string Content { get; set; }
+    public string Content { get; }
     public event PropertyChangedEventHandler PropertyChanged;
 }

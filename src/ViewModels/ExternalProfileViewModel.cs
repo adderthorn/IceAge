@@ -1,9 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using IceAge.Interop;
+using IceAge.Controls;
 using Mastonet.Entities;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
+using System.Linq;
+using Microsoft.UI.Xaml;
 
 namespace IceAge.ViewModels;
 
@@ -16,29 +20,35 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
     [ObservableProperty]
     public partial Account Account { get; private set; }
     [ObservableProperty]
-    public partial string? ProfileImageUrl { get; set; }
+    public partial string? ProfileImageUrl { get; private set; }
     [ObservableProperty]
-    public partial string? BannerUrl { get; set; }
+    public partial string? BannerUrl { get; private set; }
     [ObservableProperty]
-    public partial string DisplayName { get; set; }
+    public partial string DisplayName { get; private set; }
     [ObservableProperty]
-    public partial string Username { get; set; }
+    public partial string Username { get; private set; }
     [ObservableProperty]
-    public partial string FollowersCount { get; set; }
+    public partial string FollowersCount { get; private set; }
     [ObservableProperty]
-    public partial string FollowingCount { get; set; }
+    public partial string FollowingCount { get; private set; }
     [ObservableProperty]
-    public partial string StatusesCount { get; set; }
+    public partial string StatusesCount { get; private set; }
     [ObservableProperty]
-    public partial string JoinedDate { get; set; }
+    public partial string JoinedDate { get; private set; }
     [ObservableProperty]
-    public partial string Content { get; set; }
+    public partial string Content { get; private set; }
+    [ObservableProperty]
+    public partial bool IsFollowing { get; private set; }
+    [ObservableProperty]
+    public partial bool NotIsFollowing { get; private set; }
+    public ObservableCollection<ProfileFieldViewModel> Fields { get; private set; }
 
     public ExternalProfileViewModel(MastodonInterop mastodonInterop)
     {
         _mastodonInterop = mastodonInterop;
         BannerUrl = null;
         ProfileImageUrl = null;
+        Fields = new ObservableCollection<ProfileFieldViewModel>();
     }
 
     partial async void OnAccountIdChanged(string value)
@@ -56,6 +66,17 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
         FollowingCount = value.FollowingCount.ToCompactString();
         StatusesCount = value.StatusesCount.ToCompactString();
         JoinedDate = value.CreatedAt.ToShortDateString();
+        IsFollowing = _mastodonInterop.FollowedAccounts.Any(a => a == value.Id);
         Content = value.Note;
+        Fields.Clear();
+        foreach (var field in value.Fields)
+        {
+            Fields.Add(new ProfileFieldViewModel(field));
+        }
+    }
+
+    partial void OnIsFollowingChanged(bool value)
+    {
+        NotIsFollowing = !value;
     }
 }

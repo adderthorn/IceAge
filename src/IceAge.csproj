@@ -163,6 +163,9 @@
     <Page Update="Pages\ExternalProfilePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Update="Controls\ProfileFieldControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <None Update="Themes\Generic.xaml">
       <Generator>MSBuild:Compile</Generator>
     </None>
