@@ -1,3 +1,5 @@
+using IceAge.Interop;
+using IceAge.ViewModels;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -18,10 +20,16 @@ using Windows.Foundation.Collections;
 
 namespace IceAge.Controls;
 
-public sealed partial class ProfileFieldControl : __WINUI_USERCONTROL__
+public sealed partial class ProfileFieldControl : UserControl
 {
-    public ProfileFieldControl()
+    private readonly RichTextInterop _interop;
+
+    public ProfileFieldViewModel ViewModel { get; }
+
+    public ProfileFieldControl(ProfileFieldViewModel ViewModel, bool shortenHyperlinks)
     {
         InitializeComponent();
+        this.ViewModel = ViewModel;
+        _interop = new RichTextInterop(ContentBlock, ViewModel, shortenHyperlinks);
     }
 }

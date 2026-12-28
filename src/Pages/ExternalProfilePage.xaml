@@ -87,12 +87,7 @@
             <TextBlock Grid.Row="1" Grid.Column="3" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.JoinedDate, Mode=OneWay}"/>
         </Grid>
         <RichTextBlock x:Name="ContentBlock" Margin="5,20" CanDrag="False" TextWrapping="WrapWholeWords"/>
-        <muxc:ItemsRepeater x:Name="FieldsRepeater" ItemsSource="{x:Bind ViewModel.Fields, Mode=OneWay}">
-            <muxc:ItemsRepeater.ItemTemplate>
-                <DataTemplate x:DataType="vm:ProfileFieldViewModel">
-                    <ctrls:ProfileFieldControl ViewModel="{x:Bind}"/>
-                </DataTemplate>
-            </muxc:ItemsRepeater.ItemTemplate>
+        <muxc:ItemsRepeater x:Name="FieldsRepeater" ItemsSource="{x:Bind ViewModel.FieldControls, Mode=OneWay}">
             <muxc:ItemsRepeater.Layout>
                 <controls:StaggeredLayout ColumnSpacing="5" DesiredColumnWidth="400" ItemsStretch="Fill"/>
             </muxc:ItemsRepeater.Layout>
