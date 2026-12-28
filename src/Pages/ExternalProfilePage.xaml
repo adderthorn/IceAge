@@ -41,8 +41,8 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" FontWeight="Bold" FontSize="24"
-                       Text="{x:Bind ViewModel.DisplayName}"/>
-            <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" Text="{x:Bind ViewModel.Username}"
+                       Text="{x:Bind ViewModel.DisplayName, Mode=OneWay}"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" Text="{x:Bind ViewModel.Username, Mode=OneWay}"
                        Foreground="{ThemeResource TextFillColorSecondary}"/>
             <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
                     Visibility="{x:Bind ViewModel.NotIsFollowing, Mode=OneWay}">
