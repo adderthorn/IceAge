@@ -13,7 +13,7 @@ using System.Text.RegularExpressions;
 using IceAge.ViewModels;
 
 namespace IceAge.Interop;
-internal class RichTextInterop
+internal class RichTextInterop : IDisposable
 {
     private const char kHellip = (char)8230;
 
@@ -32,6 +32,8 @@ internal class RichTextInterop
         _viewModel.PropertyChanged += ViewModel_PropertyChanged;
         UpdateContent();
     }
+
+    public void Dispose() => _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
 
     private void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {

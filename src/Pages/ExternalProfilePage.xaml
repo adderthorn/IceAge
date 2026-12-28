@@ -15,6 +15,9 @@
     <Page.Resources>
         <converters:InitialsDisplayValueConverter x:Key="InitialsDisplayValueConverter"/>
         <converters:StringToImageSourceConverter x:Key="StringToImageSourceConverter"/>
+        <DataTemplate x:Key="ProfileFieldTemplate" x:DataType="vm:ProfileFieldViewModel">
+            <ctrls:ProfileFieldControl ViewModel="{x:Bind}"/>
+        </DataTemplate>
     </Page.Resources>
     <StackPanel Orientation="Vertical">
         <Grid>
@@ -87,7 +90,8 @@
             <TextBlock Grid.Row="1" Grid.Column="3" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.JoinedDate, Mode=OneWay}"/>
         </Grid>
         <RichTextBlock x:Name="ContentBlock" Margin="5,20" CanDrag="False" TextWrapping="WrapWholeWords"/>
-        <muxc:ItemsRepeater x:Name="FieldsRepeater" ItemsSource="{x:Bind ViewModel.FieldControls, Mode=OneWay}">
+        <muxc:ItemsRepeater x:Name="FieldsRepeater" ItemsSource="{x:Bind ViewModel.Fields, Mode=OneWay}"
+                            ItemTemplate="{StaticResource ProfileFieldTemplate}" >
             <muxc:ItemsRepeater.Layout>
                 <controls:StaggeredLayout ColumnSpacing="5" DesiredColumnWidth="400" ItemsStretch="Fill"/>
             </muxc:ItemsRepeater.Layout>

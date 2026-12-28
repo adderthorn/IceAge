@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using IceAge.Interop;
 using IceAge.ViewModels;
 using Microsoft.UI.Xaml;
@@ -9,6 +10,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -20,16 +22,32 @@ using Windows.Foundation.Collections;
 
 namespace IceAge.Controls;
 
-public sealed partial class ProfileFieldControl : UserControl
+public sealed partial class ProfileFieldControl : UserControl, INotifyPropertyChanged
 {
-    private readonly RichTextInterop _interop;
+    private RichTextInterop _interop;
+    private ProfileFieldViewModel _viewModel;
 
-    public ProfileFieldViewModel ViewModel { get; }
+    public event PropertyChangedEventHandler PropertyChanged;
 
-    public ProfileFieldControl(ProfileFieldViewModel ViewModel, bool shortenHyperlinks)
+    public ProfileFieldViewModel ViewModel
+    {
+        get => _viewModel;
+        set
+        {
+            if (_viewModel != value)
+            {
+                _viewModel = value;
+                _interop?.Dispose();
+                _interop = new RichTextInterop(ContentBlock, value, App.Current.Settings.ShortenHyperlinks);
+                OnPropertyChanged(nameof(ViewModel));
+            }
+        }
+    }
+
+    public ProfileFieldControl()
     {
         InitializeComponent();
-        this.ViewModel = ViewModel;
-        _interop = new RichTextInterop(ContentBlock, ViewModel, shortenHyperlinks);
     }
+
+    private void OnPropertyChanged(string propertyName) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 }

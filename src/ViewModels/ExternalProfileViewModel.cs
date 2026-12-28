@@ -41,19 +41,26 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
     public partial bool IsFollowing { get; private set; }
     [ObservableProperty]
     public partial bool NotIsFollowing { get; private set; }
-    public ObservableCollection<ProfileFieldControl> FieldControls { get; private set; }
+    public ObservableCollection<ProfileFieldViewModel> Fields { get; private set; }
 
     public ExternalProfileViewModel(MastodonInterop mastodonInterop)
     {
         _mastodonInterop = mastodonInterop;
         BannerUrl = null;
         ProfileImageUrl = null;
-        FieldControls = new();
+        Fields = new();
     }
 
     partial async void OnAccountIdChanged(string value)
     {
-        Account = await _mastodonInterop.MastodonClient.GetAccount(value);
+        try
+        {
+            Account = await _mastodonInterop.MastodonClient.GetAccount(value);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Failed to load account {value}: {ex}");
+        }
     }
 
     async partial void OnAccountChanged(Account value)
@@ -68,10 +75,10 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
         JoinedDate = value.CreatedAt.ToShortDateString();
         IsFollowing = _mastodonInterop.FollowedAccounts.Any(a => a == value.Id);
         Content = value.Note;
-        FieldControls.Clear();
+        Fields.Clear();
         foreach (var field in value.Fields)
         {
-            FieldControls.Add(new ProfileFieldControl(new ProfileFieldViewModel(field), App.Current.Settings.ShortenHyperlinks));
+            Fields.Add(new ProfileFieldViewModel { Field = field });
         }
     }
 

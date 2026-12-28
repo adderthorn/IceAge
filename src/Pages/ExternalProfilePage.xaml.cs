@@ -35,6 +35,7 @@ public sealed partial class ExternalProfilePage : Page
         InitializeComponent();
         ViewModel = App.Current.Services.GetService<ExternalProfileViewModel>();
         _interop = new RichTextInterop(ContentBlock, ViewModel, shortenHyperlinks: true);
+        Unloaded += (_, _) => _interop.Dispose();
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)

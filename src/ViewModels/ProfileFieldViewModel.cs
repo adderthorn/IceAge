@@ -23,11 +23,7 @@ public partial class ProfileFieldViewModel : ObservableObject, IContentViewModel
     [ObservableProperty]
     public partial string Content { get; private set; }
 
-    public ProfileFieldViewModel(Field Field)
-    {
-        _resourceLoader = new ResourceLoader();
-        this.Field = Field;
-    }
+    public ProfileFieldViewModel() => _resourceLoader = new ResourceLoader();
 
     partial void OnFieldChanged(Field value)
     {
