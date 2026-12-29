@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
@@ -27,6 +28,7 @@ namespace IceAge.Pages;
 public sealed partial class ExternalProfilePage : Page
 {
     private readonly RichTextInterop _interop;
+    private int _previousIndex = 0;
     public string AccountId { get; private set; }
     public ExternalProfileViewModel ViewModel { get; }
 
@@ -52,13 +54,34 @@ public sealed partial class ExternalProfilePage : Page
         }
     }
 
-    private void FollowButton_Tapped(object sender, TappedRoutedEventArgs e)
+    private async void FollowButton_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        ViewModel.Follow();
+        await ViewModel.FollowAsync();
     }
 
-    private void UnfollowButton_Tapped(object sender, TappedRoutedEventArgs e)
+    private async void UnfollowButton_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        ViewModel.Unfollow();
+        await ViewModel.UnfollowAsync();
+    }
+
+    private void FeedSelectorBar_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+    {
+        var currentlySelectedItem = sender.SelectedItem;
+        int index = sender.Items.IndexOf(currentlySelectedItem);
+        Type pageType;
+        switch (currentlySelectedItem.Name)
+        {
+            case "Feed":
+                pageType = typeof(ExternalProfileTimelinePage);
+                break;
+            case "Media":
+                pageType = typeof(ExternalProfileMediaPage);
+                break;
+            default:
+                throw new ArgumentException($"Unexpected selected item: {currentlySelectedItem.Name}");
+        }
+        var slidingNavTransisionEffect = index - _previousIndex > 0 ? SlideNavigationTransitionEffect.FromRight : SlideNavigationTransitionEffect.FromLeft;
+        ContentFrame.Navigate(pageType, null, new SlideNavigationTransitionInfo() { Effect = slidingNavTransisionEffect });
+        _previousIndex = index;
     }
 }

@@ -312,4 +312,10 @@
   <data name="UnfollowButton.Content" xml:space="preserve">
     <value>Unfollow</value>
   </data>
+  <data name="ProfileSelectorFeed.Text" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="ProfileSelectorMedia.Text" xml:space="preserve">
+    <value>Media</value>
+  </data>
 </root>

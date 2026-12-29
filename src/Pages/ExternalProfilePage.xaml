@@ -19,81 +19,88 @@
             <ctrls:ProfileFieldControl ViewModel="{x:Bind}"/>
         </DataTemplate>
     </Page.Resources>
-    <StackPanel Orientation="Vertical">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <controls:ConstrainedBox Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Top" AspectRatio="16:4">
-                <Image x:Name="ProfileBanner" Stretch="UniformToFill" VerticalAlignment="Center"
+    <ScrollViewer HorizontalScrollMode="Disabled" VerticalScrollMode="Enabled">
+        <StackPanel Orientation="Vertical">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <controls:ConstrainedBox Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Top" AspectRatio="16:4">
+                    <Image x:Name="ProfileBanner" Stretch="UniformToFill" VerticalAlignment="Center"
                        Source="{x:Bind ViewModel.BannerUrl, Converter={StaticResource StringToImageSourceConverter}, Mode=OneWay}"/>
-            </controls:ConstrainedBox>
-            <PersonPicture x:Name="ProfilePicture" Grid.Row="1" Width="100" Height="100" Margin="10" HorizontalAlignment="Left"
+                </controls:ConstrainedBox>
+                <PersonPicture x:Name="ProfilePicture" Grid.Row="1" Width="100" Height="100" Margin="10" HorizontalAlignment="Left"
                            ProfilePicture="{x:Bind ViewModel.ProfileImageUrl, Converter={StaticResource StringToImageSourceConverter}, Mode=OneWay}" DisplayName="{x:Bind ViewModel.DisplayName, Mode=OneWay}"
                            Initials="{x:Bind ViewModel.ProfileImageUrl, Converter={StaticResource InitialsDisplayValueConverter}, Mode=OneWay}"/>
-        </Grid>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" FontWeight="Bold" FontSize="24"
+            </Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" FontWeight="Bold" FontSize="24"
                        Text="{x:Bind ViewModel.DisplayName, Mode=OneWay}"/>
-            <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" Text="{x:Bind ViewModel.Username, Mode=OneWay}"
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" Text="{x:Bind ViewModel.Username, Mode=OneWay}"
                        Foreground="{ThemeResource TextFillColorSecondary}"/>
-            <Button x:Name="FollowButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
+                <Button x:Name="FollowButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
                     Visibility="{x:Bind ViewModel.NotIsFollowing, Mode=OneWay}" Tapped="FollowButton_Tapped">
-                <Button.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <SymbolIcon Symbol="AddFriend" Margin="0,0,5,0"/>
-                        <TextBlock x:Uid="FollowButton"/>
-                    </StackPanel>
-                </Button.Content>
-            </Button>
-            <Button x:Name="MessageButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <SymbolIcon Symbol="AddFriend" Margin="0,0,5,0"/>
+                            <TextBlock x:Uid="FollowButton"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button x:Name="MessageButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
                     Visibility="{x:Bind ViewModel.IsFollowing, Mode=OneWay}">
-                <Button.Content>
-                    <StackPanel Orientation="Horizontal">
-                        <SymbolIcon Symbol="Mail" Margin="0,0,5,0"/>
-                        <TextBlock x:Uid="MessageButton"/>
-                    </StackPanel>
-                </Button.Content>
-            </Button>
-            <Button x:Name="UnfollowButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <SymbolIcon Symbol="Mail" Margin="0,0,5,0"/>
+                            <TextBlock x:Uid="MessageButton"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+                <Button x:Name="UnfollowButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
                     x:Uid="UnfollowButton" Visibility="{x:Bind ViewModel.IsFollowing, Mode=OneWay}" Tapped="UnfollowButton_Tapped"/>
-        </Grid>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" Text="Followers"/>
-            <TextBlock Grid.Row="0" Grid.Column="1" Margin="5" Text="Following"/>
-            <TextBlock Grid.Row="0" Grid.Column="2" Margin="5" Text="Posts"/>
-            <TextBlock Grid.Row="0" Grid.Column="3" Margin="5" Text="Joined"/>
-            <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.FollowersCount, Mode=OneWay}"/>
-            <TextBlock Grid.Row="1" Grid.Column="1" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.FollowingCount, Mode=OneWay}"/>
-            <TextBlock Grid.Row="1" Grid.Column="2" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.StatusesCount, Mode=OneWay}"/>
-            <TextBlock Grid.Row="1" Grid.Column="3" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.JoinedDate, Mode=OneWay}"/>
-        </Grid>
-        <RichTextBlock x:Name="ContentBlock" Margin="5,20" CanDrag="False" TextWrapping="WrapWholeWords"/>
-        <muxc:ItemsRepeater x:Name="FieldsRepeater" ItemsSource="{x:Bind ViewModel.Fields, Mode=OneWay}"
+            </Grid>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" Text="Followers"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Margin="5" Text="Following"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" Margin="5" Text="Posts"/>
+                <TextBlock Grid.Row="0" Grid.Column="3" Margin="5" Text="Joined"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.FollowersCount, Mode=OneWay}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.FollowingCount, Mode=OneWay}"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.StatusesCount, Mode=OneWay}"/>
+                <TextBlock Grid.Row="1" Grid.Column="3" Margin="5,0" FontWeight="Bold" Text="{x:Bind ViewModel.JoinedDate, Mode=OneWay}"/>
+            </Grid>
+            <RichTextBlock x:Name="ContentBlock" Margin="5,20" CanDrag="False" TextWrapping="WrapWholeWords"/>
+            <muxc:ItemsRepeater x:Name="FieldsRepeater" ItemsSource="{x:Bind ViewModel.Fields, Mode=OneWay}"
                             ItemTemplate="{StaticResource ProfileFieldTemplate}" >
-            <muxc:ItemsRepeater.Layout>
-                <controls:StaggeredLayout ColumnSpacing="5" DesiredColumnWidth="400" ItemsStretch="Fill"/>
-            </muxc:ItemsRepeater.Layout>
-        </muxc:ItemsRepeater>
-    </StackPanel>
+                <muxc:ItemsRepeater.Layout>
+                    <controls:StaggeredLayout ColumnSpacing="5" DesiredColumnWidth="400" ItemsStretch="Fill"/>
+                </muxc:ItemsRepeater.Layout>
+            </muxc:ItemsRepeater>
+            <SelectorBar x:Name="FeedSelectorBar" SelectionChanged="FeedSelectorBar_SelectionChanged">
+                <SelectorBarItem x:Uid="ProfileSelectorFeed" Name="Feed" IsSelected="True"/>
+                <SelectorBarItem x:Uid="ProfileSelectorMedia" Name="Media"/>
+            </SelectorBar>
+            <Frame x:Name="ContentFrame" IsNavigationStackEnabled="True"/>
+        </StackPanel>
+    </ScrollViewer>
 </Page>

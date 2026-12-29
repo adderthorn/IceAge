@@ -83,14 +83,14 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
         }
     }
 
-    public async Task Follow()
+    public async Task FollowAsync()
     {
         _ = await _mastodonInterop.MastodonClient.Follow(AccountId, true);
         _mastodonInterop.FollowedAccounts.Add(AccountId);
         IsFollowing = true;
     }
 
-    public async Task Unfollow()
+    public async Task UnfollowAsync()
     {
         _ = await _mastodonInterop.MastodonClient.Unfollow(AccountId);
         _mastodonInterop.FollowedAccounts.Remove(AccountId);
