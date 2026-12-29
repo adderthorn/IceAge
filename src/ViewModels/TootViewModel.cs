@@ -17,7 +17,7 @@ using Windows.UI.Text;
 
 namespace IceAge.ViewModels;
 
-public partial class TootViewModel : ObservableObject
+public partial class TootViewModel : ObservableObject, IContentViewModel
 {
     private readonly MastodonClient _client;
     private readonly DispatcherTimer _timer;

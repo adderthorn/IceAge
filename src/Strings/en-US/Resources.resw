@@ -300,4 +300,22 @@
   <data name="VisibilityPrivateTooltip.Content" xml:space="preserve">
     <value>Everyone mentioned in the post.</value>
   </data>
+  <data name="ProfileField.Verified" xml:space="preserve">
+    <value>Ownership of this link was checked on</value>
+  </data>
+  <data name="FollowButton.Text" xml:space="preserve">
+    <value>Follow</value>
+  </data>
+  <data name="MessageButton.Text" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="UnfollowButton.Content" xml:space="preserve">
+    <value>Unfollow</value>
+  </data>
+  <data name="ProfileSelectorFeed.Text" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="ProfileSelectorMedia.Text" xml:space="preserve">
+    <value>Media</value>
+  </data>
 </root>

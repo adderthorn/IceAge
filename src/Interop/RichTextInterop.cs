@@ -13,17 +13,17 @@ using System.Text.RegularExpressions;
 using IceAge.ViewModels;
 
 namespace IceAge.Interop;
-internal class RichTextInterop
+internal class RichTextInterop : IDisposable
 {
     private const char kHellip = (char)8230;
 
-    private readonly TootViewModel _viewModel;
+    private readonly IContentViewModel _viewModel;
     private readonly bool _shortenHyperlinks;
     private readonly HtmlDocument _htmlDocument;
 
     public RichTextBlock RichTextBlock { get; set; }
 
-    public RichTextInterop(RichTextBlock richTextBlock, TootViewModel viewModel, bool shortenHyperlinks)
+    public RichTextInterop(RichTextBlock richTextBlock, IContentViewModel viewModel, bool shortenHyperlinks)
     {
         this.RichTextBlock = richTextBlock;
         this._shortenHyperlinks = shortenHyperlinks;
@@ -33,9 +33,11 @@ internal class RichTextInterop
         UpdateContent();
     }
 
+    public void Dispose() => _viewModel.PropertyChanged -= ViewModel_PropertyChanged;
+
     private void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(TootViewModel.Content))
+        if (e.PropertyName == nameof(IContentViewModel.Content))
         {
             UpdateContent();
         }
@@ -162,7 +164,7 @@ internal class RichTextInterop
     private string ReplaceWhitespace(string text)
     {
         var sb = new StringBuilder();
-        for (int i = 0; i < text.Length; i++)
+        for (int i = 0; i < text?.Length; i++)
         {
             char c = text[i];
             if (c == '\r' || c == '\n' || c == '\t')
