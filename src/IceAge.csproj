@@ -25,6 +25,7 @@
     <None Remove="Controls\NewTootControl.xaml" />
     <None Remove="Controls\NotificationControl.xaml" />
     <None Remove="Controls\ProfileFieldControl.xaml" />
+    <None Remove="Controls\TimelineControl.xaml" />
     <None Remove="Controls\TootControl.xaml" />
     <None Remove="LoginPage.xaml" />
     <None Remove="NewTootWindow.xaml" />
@@ -167,6 +168,9 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Controls\ProfileFieldControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Controls\TimelineControl.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Pages\ExternalProfileTimelinePage.xaml">
