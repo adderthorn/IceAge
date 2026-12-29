@@ -20,7 +20,7 @@
                    Text="{x:Bind ViewModel.Name, Mode=OneWay}"/>
         <RichTextBlock FontWeight="Bold" Grid.Row="1" Grid.Column="0" x:Name="ContentBlock"/>
         <FontIcon Grid.Row="0" Grid.Column="1" FontFamily="Segoe Fluent Icons" Glyph="&#xF760;"
-                  Foreground="Green"
+                  Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                   Visibility="{x:Bind ViewModel.IsVerified, Mode=OneWay}">
             <ToolTipService.ToolTip>
                 <ToolTip Content="{x:Bind ViewModel.VerifiedToolTip, Mode=OneWay}"/>
