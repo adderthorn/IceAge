@@ -24,10 +24,12 @@ public partial class NewTootViewModel : ObservableObject
     public partial string ProfileImageUrl {  get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ContentTooLong))]
     public partial string Content {  get; set; }
+    public bool ContentTooLong => Content?.Length > 500;
 
     [ObservableProperty]
-    public partial string ContentLength { get; private set; } = $"0 / {MaxTootLength}";
+    public partial string ContentLengthString { get; private set; } = $"0 / {MaxTootLength}";
 
     [ObservableProperty]
     public partial Mastonet.Visibility SelectedVisibility { get; set; } = Mastonet.Visibility.Public;
@@ -71,7 +73,7 @@ public partial class NewTootViewModel : ObservableObject
         var viewModel = new NewTootViewModel();
         viewModel.MastodonInterop = mastodonInterop;
         viewModel.Account = await mastodonInterop.MastodonClient.GetCurrentUser();
-
+        
         return viewModel;
     }
 
@@ -112,7 +114,7 @@ public partial class NewTootViewModel : ObservableObject
 
     partial void OnContentChanged(string value)
     {
-        ContentLength = $"{Content.Length} / {MaxTootLength}";
+        ContentLengthString = $"{Content.Length} / {MaxTootLength}";
     }
 
     partial void OnSelectedVisibilityChanged(Visibility value)

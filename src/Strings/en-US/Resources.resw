@@ -318,4 +318,7 @@
   <data name="ProfileSelectorMedia.Text" xml:space="preserve">
     <value>Media</value>
   </data>
+  <data name="ContentSizeWarning.Content" xml:space="preserve">
+    <value>Length of toot is too long.</value>
+  </data>
 </root>
