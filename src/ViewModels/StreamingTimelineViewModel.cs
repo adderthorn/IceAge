@@ -13,7 +13,7 @@ public abstract class StreamingTimelineViewModel
     {
         _fetcher = fetcher;
         fetcher.Streaming.OnUpdate += Streaming_OnUpdateAsync;
-        init(getCacheFolder, fileName);
+        fetcher.CacheFile = getCacheFolder().CreateFileAsync(fileName, CreationCollisionOption.OpenIfExists).AsTask();
     }
 
     private async void Streaming_OnUpdateAsync(object sender, StreamUpdateEventArgs e)
@@ -26,11 +26,5 @@ public abstract class StreamingTimelineViewModel
         {
             Debug.WriteLine($"Error updating timeline: {ex.Message}");
         }
-    }
-
-    private async void init(Func<StorageFolder> getCacheFolder, string fileName)
-    {
-        var fileTask = getCacheFolder().CreateFileAsync(fileName, CreationCollisionOption.OpenIfExists);
-        _fetcher.CacheFile = await fileTask;
     }
 }

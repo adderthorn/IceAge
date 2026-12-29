@@ -2,9 +2,11 @@
 using IceAge.Controls;
 using Mastonet;
 using Mastonet.Entities;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Windows.Storage;
 using System.Net.Http;
@@ -24,7 +26,7 @@ public enum TimelineMode
 
 public abstract partial class TimelineFetcherBase : ObservableObject
 {
-    private bool _isWritingCacheFile;
+    private readonly SemaphoreSlim _cacheLock = new(1, 1);
     private bool _isLoadingMorePages;
 
     protected readonly MastodonInterop _mastodonInterop;
@@ -32,7 +34,6 @@ public abstract partial class TimelineFetcherBase : ObservableObject
 
     protected TimelineFetcherBase(MastodonInterop mastodonInterop)
     {
-        _isWritingCacheFile = false;
         _isLoadingMorePages = false;
         _mastodonInterop = mastodonInterop;
         var s = new JsonSerializerSettings() { Formatting = Formatting.Indented };
@@ -40,7 +41,7 @@ public abstract partial class TimelineFetcherBase : ObservableObject
         Timeline = new MastodonList<Status>();
     }
 
-    public StorageFile CacheFile { get; set; }
+    public Task<StorageFile> CacheFile { get; set; }
     public abstract TimelineStreaming Streaming { get; }
 
 
@@ -150,17 +151,27 @@ public abstract partial class TimelineFetcherBase : ObservableObject
 
     protected async Task SaveCacheFileAsync()
     {
-        if (CacheFile == null || _isWritingCacheFile)
+        if (CacheFile == null)
             return;
-        _isWritingCacheFile = true;
-        var stream = await CacheFile.OpenStreamForWriteAsync();
-        using (var streamWriter = new StreamWriter(stream))
-        using (var writer = new JsonTextWriter(streamWriter))
+
+        await _cacheLock.WaitAsync();
+        try
         {
-            _serializer.Serialize(writer, Timeline);
-            await writer.FlushAsync();
+            var file = await CacheFile;
+            using (var writer = new StringWriter())
+            {
+                _serializer.Serialize(writer, Timeline);
+                await FileIO.WriteTextAsync(file, writer.ToString());
+            }
         }
-        _isWritingCacheFile = false;
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Error saving cache: {ex.Message}");
+        }
+        finally
+        {
+            _cacheLock.Release();
+        }
     }
 
     partial void OnTimelineChanged(MastodonList<Status> value) =>
@@ -175,15 +186,31 @@ public abstract partial class TimelineFetcherBase : ObservableObject
 
     protected async Task PopulateFromCache()
     {
-        if (CacheFile == null || _isWritingCacheFile)
+        if (CacheFile == null || Timeline.Count > 0)
             return;
 
-        Debug.WriteLine("Populating from cache...");
-        var stream = await CacheFile.OpenStreamForReadAsync();
-        using (var streamReader = new StreamReader(stream))
-        using (var reader = new JsonTextReader(streamReader))
+        await _cacheLock.WaitAsync();
+        try
         {
-            Timeline = _serializer.Deserialize<MastodonList<Status>>(reader);
+            Debug.WriteLine("Populating from cache...");
+            var file = await CacheFile;
+            var stream = await file.OpenStreamForReadAsync();
+            using (var streamReader = new StreamReader(stream))
+            using (var reader = new JsonTextReader(streamReader))
+            {
+                var cached = _serializer.Deserialize<MastodonList<Status>>(reader);
+                // The timeline may have been filled while the file was being read.
+                if (cached != null && Timeline.Count == 0)
+                    Timeline = cached;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Error reading cache: {ex.Message}");
+        }
+        finally
+        {
+            _cacheLock.Release();
         }
     }
 }
