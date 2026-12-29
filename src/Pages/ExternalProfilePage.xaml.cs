@@ -51,4 +51,14 @@ public sealed partial class ExternalProfilePage : Page
             throw new ArgumentException("Parameter must be a string representing the account ID.", nameof(e.Parameter));
         }
     }
+
+    private void FollowButton_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        ViewModel.Follow();
+    }
+
+    private void UnfollowButton_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        ViewModel.Unfollow();
+    }
 }

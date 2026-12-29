@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Text;
 using System.Linq;
 using Microsoft.UI.Xaml;
+using System.Threading.Tasks;
 
 namespace IceAge.ViewModels;
 
@@ -38,9 +39,9 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
     [ObservableProperty]
     public partial string Content { get; private set; }
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NotIsFollowing))]
     public partial bool IsFollowing { get; private set; }
-    [ObservableProperty]
-    public partial bool NotIsFollowing { get; private set; }
+    public bool NotIsFollowing => !IsFollowing;
     public ObservableCollection<ProfileFieldViewModel> Fields { get; private set; }
 
     public ExternalProfileViewModel(MastodonInterop mastodonInterop)
@@ -82,8 +83,17 @@ public partial class ExternalProfileViewModel : ObservableObject, IContentViewMo
         }
     }
 
-    partial void OnIsFollowingChanged(bool value)
+    public async Task Follow()
     {
-        NotIsFollowing = !value;
+        _ = await _mastodonInterop.MastodonClient.Follow(AccountId, true);
+        _mastodonInterop.FollowedAccounts.Add(AccountId);
+        IsFollowing = true;
+    }
+
+    public async Task Unfollow()
+    {
+        _ = await _mastodonInterop.MastodonClient.Unfollow(AccountId);
+        _mastodonInterop.FollowedAccounts.Remove(AccountId);
+        IsFollowing = false;
     }
 }

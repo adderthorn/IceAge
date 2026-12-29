@@ -47,8 +47,8 @@
                        Text="{x:Bind ViewModel.DisplayName, Mode=OneWay}"/>
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="5,0" Text="{x:Bind ViewModel.Username, Mode=OneWay}"
                        Foreground="{ThemeResource TextFillColorSecondary}"/>
-            <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
-                    Visibility="{x:Bind ViewModel.NotIsFollowing, Mode=OneWay}">
+            <Button x:Name="FollowButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
+                    Visibility="{x:Bind ViewModel.NotIsFollowing, Mode=OneWay}" Tapped="FollowButton_Tapped">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
                         <SymbolIcon Symbol="AddFriend" Margin="0,0,5,0"/>
@@ -56,7 +56,7 @@
                     </StackPanel>
                 </Button.Content>
             </Button>
-            <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
+            <Button x:Name="MessageButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
                     Visibility="{x:Bind ViewModel.IsFollowing, Mode=OneWay}">
                 <Button.Content>
                     <StackPanel Orientation="Horizontal">
@@ -65,9 +65,8 @@
                     </StackPanel>
                 </Button.Content>
             </Button>
-            <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
-                    x:Uid="UnfollowButton" Visibility="{x:Bind ViewModel.IsFollowing, Mode=OneWay}">
-            </Button>
+            <Button x:Name="UnfollowButton" Grid.Row="0" Grid.RowSpan="2" Grid.Column="2" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Right"
+                    x:Uid="UnfollowButton" Visibility="{x:Bind ViewModel.IsFollowing, Mode=OneWay}" Tapped="UnfollowButton_Tapped"/>
         </Grid>
         <Grid>
             <Grid.RowDefinitions>
