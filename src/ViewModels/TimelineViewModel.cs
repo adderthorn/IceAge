@@ -10,7 +10,7 @@ using Windows.Storage;
 using System.Diagnostics;
 
 namespace IceAge.ViewModels;
-public class TimelineViewModel
+public class TimelineViewModel : StreamingTimelineViewModel
 {
     private const string kFileName = "timeline.json";
 
@@ -19,25 +19,6 @@ public class TimelineViewModel
     public TimelineViewModel(HomeTimelineFetcher fetcher)
     { 
         Fetcher = fetcher;
-        fetcher.Streaming.OnUpdate += Streaming_OnUpdateAsync;
-        init();
-    }
-
-    private async void Streaming_OnUpdateAsync(object sender, StreamUpdateEventArgs e)
-    {
-        try
-        {
-            await Fetcher.InsertAsync(0, e.Status);
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine($"Error updating timeline: {ex.Message}");
-        }
-    }
-
-    private async void init()
-    {
-        var fileTask = ApplicationData.Current.LocalFolder.CreateFileAsync(kFileName, CreationCollisionOption.OpenIfExists);
-        Fetcher.CacheFile = await fileTask;
+        Initialize(fetcher, () => ApplicationData.Current.LocalFolder, kFileName);
     }
 }

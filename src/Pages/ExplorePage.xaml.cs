@@ -38,13 +38,4 @@ public sealed partial class ExplorePage : Page
         base.OnNavigatedTo(e);
         await ViewModel.Fetcher.FetchTimelineAsync(TimelineFetcher.TimelineMode.Add);
     }
-
-    private async void ScrollViewer_ViewChangedAsync(object sender, ScrollViewerViewChangedEventArgs e)
-    {
-        var scrollViewer = sender as ScrollViewer;
-        if ((scrollViewer.VerticalOffset + 1600) >= scrollViewer.ScrollableHeight)
-        {
-            await ViewModel.Fetcher.FetchNextTimelinePageAsync();
-        }
-    }
 }
