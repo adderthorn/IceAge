@@ -116,5 +116,10 @@
                 <TextBlock Margin="5,0,0,0" VerticalAlignment="Center">Post</TextBlock>
             </StackPanel>
         </Button>
+        <TeachingTip x:Name="TooLongTeachingTip" x:Uid="TooLongTeachingTip" Target="{x:Bind PostButton}">
+            <TeachingTip.IconSource>
+                <FontIconSource Glyph="&#xF736;"/>
+            </TeachingTip.IconSource>
+        </TeachingTip>
     </Grid>
 </UserControl>

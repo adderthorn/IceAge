@@ -38,9 +38,9 @@ public sealed partial class NewTootControl : UserControl
 
     private async void PostButton_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        if (ViewModel.Content.Length > 500)
+        if (ViewModel.Content.Length > NewTootViewModel.MaxTootLength)
         {
-            // TODO: Show warning
+            TooLongTeachingTip.IsOpen = true;
             return;
         }
         var status = await ViewModel.PostStatusAsync(ViewModel.Content);

@@ -26,7 +26,7 @@ public partial class NewTootViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ContentTooLong))]
     public partial string Content {  get; set; }
-    public bool ContentTooLong => Content?.Length > 500;
+    public bool ContentTooLong => Content?.Length > MaxTootLength;
 
     [ObservableProperty]
     public partial string ContentLengthString { get; private set; } = $"0 / {MaxTootLength}";

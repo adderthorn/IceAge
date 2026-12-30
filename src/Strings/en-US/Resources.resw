@@ -321,4 +321,10 @@
   <data name="ContentSizeWarning.Content" xml:space="preserve">
     <value>Length of toot is too long.</value>
   </data>
+  <data name="TooLongTeachingTip.Title" xml:space="preserve">
+    <value>Too Long</value>
+  </data>
+  <data name="TooLongTeachingTip.Subtitle" xml:space="preserve">
+    <value>Post exceeds character maximum.</value>
+  </data>
 </root>
